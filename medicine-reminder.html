@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine Reminder System | Medighar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Hero Section -->
+    <section class="bg-sky-600 text-white py-20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                Medicine Reminder System
+            </h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto">
+                Never miss a dose again. Set daily medicine reminders easily with Medighar.
+            </p>
+        </div>
+    </section>
+
+    <!-- Reminder Form -->
+    <section class="py-16 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+
+            <h2 class="text-3xl font-bold mb-8 text-center">Set Your Reminder</h2>
+
+            <div class="grid md:grid-cols-3 gap-4">
+
+                <input type="text" 
+                       id="medicineName"
+                       placeholder="Medicine Name"
+                       class="px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+
+                <input type="time" 
+                       id="medicineTime"
+                       class="px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+
+                <button onclick="addReminder()" 
+                        class="bg-sky-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-sky-700 transition">
+                    Add Reminder
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Reminder List -->
+    <section class="py-16 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-6">
+
+            <h3 class="text-2xl font-bold mb-6 text-center">Your Reminders</h3>
+
+            <div id="reminderList" class="space-y-4">
+                <!-- Reminders will appear here -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-sky-600 text-white py-16 text-center">
+        <h2 class="text-3xl font-bold mb-6">
+            Stay Healthy with Medighar
+        </h2>
+        <p class="mb-8">
+            Manage your medicines easily and maintain your treatment schedule.
+        </p>
+        <a href="index.html"
+           class="bg-white text-sky-600 px-8 py-3 rounded-full font-bold hover:bg-slate-100 transition">
+           Back to Home
+        </a>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        function addReminder() {
+            var name = document.getElementById("medicineName").value;
+            var time = document.getElementById("medicineTime").value;
+
+            if(name.trim() === "" || time === "") {
+                alert("Please enter medicine name and time");
+                return;
+            }
+
+            var reminderDiv = document.createElement("div");
+            reminderDiv.className = "bg-white p-4 rounded-xl shadow-sm border flex justify-between items-center";
+
+            reminderDiv.innerHTML = `
+                <div>
+                    <p class="font-semibold">${name}</p>
+                    <p class="text-slate-500 text-sm">Time: ${time}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" 
+                        class="text-red-500 font-semibold">
+                    Delete
+                </button>
+            `;
+
+            document.getElementById("reminderList").appendChild(reminderDiv);
+
+            document.getElementById("medicineName").value = "";
+            document.getElementById("medicineTime").value = "";
+        }
+    </script>
+
+</body>
+</html>
